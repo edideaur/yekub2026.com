@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YEKUB2026</title>
+  <link rel="preconnect" href="https://fonts.coollabs.io" crossorigin />
+  <link rel="icon" type="image/x-icon" href="https://cucks.qzz.io/yekub.png" />
+  <link href="https://fonts.coollabs.io/css2?family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <h1><img src="https://cucks.qzz.io/yekub.png" alt="" />YEKUB2026<img src="https://cucks.qzz.io/yekub.png" alt="" /></h1>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-target="about">About</button>
+    <button class="tab" data-target="services">Services</button>
+    <button class="tab" data-href="https://discord.gg/mdRvQvbsyy">Discord</button>
+  </div>
+
+  <div class="panel active" id="panel-about">
+    <div class="text-body">
+      <h2>What is this?</h2>
+      <p>YEKUB2026 is a service dedicated to giving providing free shit for producers. We let anyone use our services however they want with no bullshit or ads. We provide:</p>
+      <ul>
+        <li>Scraped G-Meh premium, because we believe pirated shit should be free.</li>
+        <li>A public, anonymous WebDAV server anyone can connect to and access all our drumkits, presets, etc.</li>
+        <li>A public web interface where you can browse our sounds.</li>
+      </ul>
+      <h2>What Is "Yekub"?</h2>
+      <p>This site <i>USED</i> to be an inside joke, until I put the g-meh shit on it. Then I needed a place to put the webdav shit on as well.</p>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-services">
+    <div class="service-tabs">
+      <button class="service-tab active" data-target="gmeh">G-MEH</button>
+      <button class="service-tab" data-target="stash">Stash</button>
+      <button class="service-tab" data-target="kits">Kits</button>
+    </div>
+
+    <div class="service-panel active" id="service-gmeh">
+      <div class="text-body">
+        <h2>G-MEH Premium</h2>
+        <p>Scraped G-MEH Premium access is available at <a href="https://g-meh.yekub2026.com" target="_blank" rel="noopener">g-meh.yekub2026.com</a>. There is no catch. Download freely!</p>
+      </div>
+    </div>
+
+    <div class="service-panel" id="service-stash">
+      <div class="text-body" style="margin-bottom: 28px;">
+        <h2>What is this?</h2>
+        <p>The "stash" is 660GB of drumkits, presets, serum banks, etc. It is designed in a way in which you do not have to download anything, just mount our WebDAV server.</p>
+        <h2>What exactly is in the "stash"?</h2>
+        <p>660GB of everything you need.</p>
+        <h2>Browse the stash</h2>
+        <p>You can explore the collection in your browser at <a href="https://browser.yekub2026.com/" target="_blank" rel="noopener">browser.yekub2026.com</a>.</p>
+        <h2>Mount the stash</h2>
+        <p>The stash lives at <strong>https://stash.yekub2026.com/</strong> and is served over WebDAV. Pick your OS below to get mount instructions.</p>
+      </div>
+
+      <div class="subtabs">
+        <button class="subtab active" data-target="windows">Windows</button>
+        <button class="subtab" data-target="macos">macOS</button>
+        <button class="subtab" data-target="linux">Linux</button>
+      </div>
+
+      <div class="subpanel active" id="subpanel-windows">
+        <div class="step">
+          <div class="step-title">1. Map a drive (GUI)</div>
+          <div class="step-desc">File Explorer, right-click This PC, Map network drive. Enter:</div>
+          <pre>https://stash.yekub2026.com/<button class="copy">copy</button></pre>
+          <div class="note">Choose Guest when prompted for credentials.</div>
+        </div>
+
+        <div class="step">
+          <div class="step-title">2. Or map from the terminal</div>
+          <pre>net use Z: https://stash.yekub2026.com/<button class="copy">copy</button></pre>
+        </div>
+
+        <hr class="sep" />
+
+        <div class="step">
+          <div class="step-title">Troubleshooting (error 67 / 1920)</div>
+          <div class="step-desc">Run as Administrator, then restart the service:</div>
+          <pre>Set-ItemProperty `
+  -Path "HKLM:\SYSTEM\CurrentControlSet\Services\WebClient\Parameters" `
+  -Name BasicAuthLevel -Value 2
+Restart-Service WebClient<button class="copy">copy</button></pre>
+        </div>
+      </div>
+
+      <div class="subpanel" id="subpanel-macos">
+        <div class="step">
+          <div class="step-title">1. Connect via Finder</div>
+          <div class="step-desc">Press cmd+K (or Go, Connect to Server) and enter:</div>
+          <pre>https://stash.yekub2026.com/<button class="copy">copy</button></pre>
+          <div class="note">Select Guest when prompted.</div>
+        </div>
+
+        <div class="step">
+          <div class="step-title">2. Mount from Terminal</div>
+          <pre>sudo mkdir -p /Volumes/webdav
+mount_webdav -S https://stash.yekub2026.com/ /Volumes/webdav<button class="copy">copy</button></pre>
+        </div>
+
+        <div class="step">
+          <div class="step-title">3. Unmount</div>
+          <pre>diskutil unmount /Volumes/webdav<button class="copy">copy</button></pre>
+        </div>
+      </div>
+
+      <div class="subpanel" id="subpanel-linux">
+        <div class="step">
+          <div class="step-title">1. Install davfs2</div>
+          <pre>sudo apt install davfs2      # Debian / Ubuntu<button class="copy">copy</button></pre>
+          <pre>sudo dnf install davfs2      # Fedora / RHEL<button class="copy">copy</button></pre>
+          <pre>sudo pacman -S davfs2        # Arch<button class="copy">copy</button></pre>
+        </div>
+
+        <div class="step">
+          <div class="step-title">2. Mount</div>
+          <pre>sudo mkdir -p /mnt/webdav
+sudo mount -t davfs https://stash.yekub2026.com/ /mnt/webdav<button class="copy">copy</button></pre>
+          <div class="note">Press Enter twice when asked for credentials.</div>
+        </div>
+
+        <div class="step">
+          <div class="step-title">3. Persist via /etc/fstab</div>
+          <pre>https://stash.yekub2026.com/  /mnt/webdav  davfs  _netdev,noauto,user,rw  0  0<button class="copy">copy</button></pre>
+          <div class="note">Activate with: sudo mount /mnt/webdav</div>
+        </div>
+
+        <hr class="sep" />
+
+        <div class="step">
+          <div class="step-title">Mount without sudo</div>
+          <pre>sudo usermod -aG davfs2 $USER<button class="copy">copy</button></pre>
+          <div class="note">Re-login, then run: mount /mnt/webdav</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-panel" id="service-kits">
+      <div class="text-body">
+        <h2>Kits</h2>
+        <p>~8000 drumkits scraped from drumkits.site with the ads and bullshit removed. Available at <a href="https://kits.yekub2026.com/" target="_blank" rel="noopener">kits.yekub2026.com</a>.</p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
